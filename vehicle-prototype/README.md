@@ -53,6 +53,24 @@ The body was modeled in SolidWorks and printed in PLA, 150 x 140 x 120 mm and ab
 - Each parking reading blocks the loop for up to 900 ms, pausing UART, the DHT11 and the S4 button.
 - The fan and the parking sensor cannot work at the same time because of the shared GPIO 17.
 
+## Parking sensor model (simulation only)
+
+Added in December 2026, after the original project. [`tools/parking_model.py`](tools/parking_model.py) is a Python model of the parking sensor logic described above: echo time to distance, average of three valid readings, the five zones of the table, and a zone change only after two consecutive measurements agree. It is a simulation only, written from this README, and was not tested on hardware or compared with the original firmware. Values the README does not give are parameters with typical HC-SR04 values: valid range 2 to 400 cm, speed of sound 0.0343 cm/µs, and zone limits counted as inclusive upper bounds (for example, exactly 25 cm is Near).
+
+Run the built-in scenario, an obstacle approaching from 120 cm to 6 cm with echo timeouts and out of range readings:
+
+```
+python vehicle-prototype/tools/parking_model.py
+```
+
+Or simulate raw readings from a CSV file with one distance in cm per line:
+
+```
+python vehicle-prototype/tools/parking_model.py readings.csv
+```
+
+The output lists each averaged distance, its raw zone, the zone shown after filtering, the LED count and the buzzer duty cycle. Tests run with `python -m unittest discover -s vehicle-prototype/tools` and on every push through GitHub Actions. Only the Python standard library is needed.
+
 ## Files
 
 The firmware is not included in this repository; this folder documents the design and the results.
