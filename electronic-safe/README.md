@@ -62,6 +62,24 @@ The case was modeled in SolidWorks and printed in ABS. The lock is a hook mounte
 | Open period before closing | 5 s |
 | Alarm after the third wrong password | 3 s |
 
+## State machine model (simulation only)
+
+Added in December 2026, after the original project. [`tools/safe_model.py`](tools/safe_model.py) is a Python model of the state machine described above: the five states, the `LIGAR` command, the two user passwords and the master password, the admin menu with double confirmation, the wrong password counter with the alarm on the third error, and the timing of the open and close cycle (1024 steps at 3 ms each way plus the 5 s open period). It is a simulation only, written from this README, and was not tested on hardware or compared with the original firmware. The passwords in the model are placeholders, and the details the README does not give are listed as assumptions in the script, for example that input that is not 6 digits does not count as a wrong attempt.
+
+Run the built-in serial session, which covers a correct password, the alarm and a password change:
+
+```
+python electronic-safe/tools/safe_model.py
+```
+
+Or replay a text file with one serial line per row:
+
+```
+python electronic-safe/tools/safe_model.py session.txt
+```
+
+The output lists the time each line is read, the state after it and what the safe does. Tests run with `python -m unittest discover -s electronic-safe/tools` and on every push through GitHub Actions. Only the Python standard library is needed.
+
 ## Files
 
 The firmware is not included in this repository; this folder documents the design and the results.

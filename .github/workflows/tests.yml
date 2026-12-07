@@ -14,3 +14,5 @@ jobs:
           python-version: "3.12"
       - name: Run the parking sensor model tests
         run: python -m unittest discover -s vehicle-prototype/tools -v
+      - name: Run the electronic safe model tests
+        run: python -m unittest discover -s electronic-safe/tools -v
