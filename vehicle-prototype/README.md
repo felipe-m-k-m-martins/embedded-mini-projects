@@ -71,6 +71,24 @@ python vehicle-prototype/tools/parking_model.py readings.csv
 
 The output lists each averaged distance, its raw zone, the zone shown after filtering, the LED count and the buzzer duty cycle. Tests run with `python -m unittest discover -s vehicle-prototype/tools` and on every push through GitHub Actions. Only the Python standard library is needed.
 
+## Body functions model (simulation only)
+
+Added in December 2026, after the original project. [`tools/body_model.py`](tools/body_model.py) is a Python model of the other three subsystems and the screen logic described above: the S4 button cycling through the four screens, the headlights below 50 lux, the fan above the threshold (25 °C by default, changeable over UART) with the DHT11 read every 2 s, the fan suspended on the parking screen because of the shared GPIO 17, and the power window opened by S5 and closed by S6 from any screen with 694 counted steps. It is a simulation only, written from this README, and was not tested on hardware or compared with the original firmware. The README does not give the UART command format, so the model reads a plain number in °C; this and the other details it does not give, such as the window starting closed, are listed as assumptions in the script. As a consistency check, 694 full steps of the 28BYJ-48 (2048 steps per turn) give 122.0°, the angle stated above.
+
+Run the built-in scenario, with the light fading, the cabin warming up, a visit to the parking screen and a threshold change over UART:
+
+```
+python vehicle-prototype/tools/body_model.py
+```
+
+Or replay a text file of timed events, one per line, such as `12 lux 45`, `22 temp 27`, `21 uart 28` or `25 S6`:
+
+```
+python vehicle-prototype/tools/body_model.py events.txt
+```
+
+The output lists each event with the screen, the headlights, the fan (on, off or suspended) and the window position after it. Tests run with `python -m unittest discover -s vehicle-prototype/tools` and on every push through GitHub Actions. Only the Python standard library is needed.
+
 ## Files
 
 The firmware is not included in this repository; this folder documents the design and the results.

@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run the parking sensor model tests
+      - name: Run the vehicle prototype model tests
         run: python -m unittest discover -s vehicle-prototype/tools -v
       - name: Run the electronic safe model tests
         run: python -m unittest discover -s electronic-safe/tools -v
